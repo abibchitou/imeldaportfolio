@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { isDev } from "@/lib/env";
 import { VideoEmbed } from "@/components/video/VideoEmbed";
 import { SeriesEpisodesPlayer } from "@/components/projects/SeriesEpisodesPlayer";
 import { BornQueensEditorial } from "@/components/projects/BornQueensEditorial";
+import { Plate } from "@/components/ui/Plate";
 import { PendingBadge } from "@/components/ui/PendingBadge";
 import { DevNote } from "@/components/ui/DevNote";
+import { Reveal, RevealFrame } from "@/components/animations/Reveal";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -37,166 +37,194 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   if (!project) notFound();
 
+  const position = projects.findIndex((p) => p.slug === project.slug);
+  const number = String(position + 1).padStart(2, "0");
+
   // En production, on n'affiche que les informations réellement renseignées.
   const videos = (project.videos ?? []).filter((video) => isDev || video.url);
   const credits = project.credits.filter((credit) => isDev || credit.name);
   const showSynopsis = Boolean(project.synopsis) || isDev;
-  const showCredits = credits.length > 0;
+  const contribution =
+    project.contributionStatus === "confirmed" ? project.imeldaContribution : null;
+  const others = projects.filter((p) => p.slug !== project.slug);
+  const previous = projects[(position - 1 + projects.length) % projects.length];
+  const next = projects[(position + 1) % projects.length];
 
   return (
-    <article className="mx-auto max-w-6xl px-6 pb-28 pt-32 lg:px-12">
-      <Link
-        href="/portfolio"
-        className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em] text-ash transition-colors hover:text-ivory"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour au portfolio
-      </Link>
+    <article className="pb-8 pt-24 lg:pt-28">
+      <div className="page-frame">
+        <Link href="/portfolio" className="meta inline-flex min-h-11 items-center hover:text-ivory">
+          ← Archive des œuvres
+        </Link>
 
-      <header className="mt-6 border-b border-ivory/10 pb-10">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.22em]">
-          <span className="text-bordeaux-soft">{project.category}</span>
-          <span className="text-ash" aria-hidden="true">/</span>
-          <span className="text-ash">{project.format}</span>
-          {project.year && (
-            <>
-              <span className="text-ash" aria-hidden="true">/</span>
-              <span className="text-ash">{project.year}</span>
-            </>
-          )}
-        </p>
-        <DevNote>
-          {!project.year && (
-            <p className="mt-2">
-              <PendingBadge label="Année à renseigner" />
+        {/* En-tête : titre monumental */}
+        <header className="mt-6">
+          <Reveal>
+            <p className="meta">
+              <span className="meta-strong">N° {number}</span> — {project.category} / {project.format}
+              {project.year ? ` / ${project.year}` : ""}
             </p>
-          )}
-        </DevNote>
-
-        <h1 className="mt-4 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
-          {project.title}
-        </h1>
-
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          {project.imeldaContribution && (
-            <p className="text-sm text-ivory/90">
-              <span className="text-ash">Contribution : </span>
-              {project.imeldaContribution}
-            </p>
-          )}
-          {project.contributionStatus === "to-confirm" && (
-            <PendingBadge label="Contribution et crédits exacts à confirmer" />
-          )}
-        </div>
-      </header>
-
-      {/* Visuel principal / Affiche */}
-      <div className="mt-12 overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
-        <div className="relative aspect-[16/9] w-full">
-          {project.coverImage ? (
-            <Image
-              src={project.coverImage}
-              alt={`Visuel principal de ${project.title}`}
-              fill
-              priority
-              sizes="(max-width: 1200px) 100vw, 1152px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-charcoal via-obsidian to-[#1B1214] p-8 text-center">
-              <span className="font-serif text-4xl tracking-[0.12em] text-ivory/20 sm:text-6xl">
-                {project.title}
-              </span>
-              <DevNote>
-                <span className="mt-3 text-xs text-ash">
-                  Affiche ou visuel officiel à intégrer (public/images/projects/)
-                </span>
-              </DevNote>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Synopsis & crédits */}
-      {(showSynopsis || showCredits) && (
-        <section className="mt-14 grid gap-12 lg:grid-cols-12">
-          {showSynopsis && (
-            <div className={showCredits ? "lg:col-span-7" : "lg:col-span-12"}>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">Synopsis</h2>
-              {project.synopsis ? (
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/90">
-                  {project.synopsis}
+            <DevNote>
+              {!project.year && (
+                <p className="mt-2">
+                  <PendingBadge label="Année à renseigner" />
                 </p>
-              ) : (
-                <div className="mt-4">
-                  <PendingBadge label="Synopsis à renseigner" />
+              )}
+            </DevNote>
+            <h1 className="mt-5 font-serif text-[clamp(3.25rem,13vw,12rem)] font-light leading-[0.88] tracking-[-0.03em] [overflow-wrap:anywhere]">
+              {project.title}
+            </h1>
+          </Reveal>
+        </header>
+
+        {/* Visuel principal */}
+        <RevealFrame className="mt-10 lg:mt-14">
+          <Plate
+            src={project.coverImage}
+            alt={
+              project.coverImage
+                ? `Visuel principal de ${project.title}`
+                : `Emplacement du visuel principal de ${project.title}`
+            }
+            ratio="aspect-[4/3] md:aspect-[21/9]"
+            sizes="(max-width: 1536px) 100vw, 1536px"
+            priority
+            label={project.title}
+            hint="Affiche ou visuel officiel à intégrer (public/images/projects/)"
+          />
+        </RevealFrame>
+
+        {/* Texte de revue : colonne de métadonnées + présentation */}
+        <section className="grid-asym mt-14 gap-y-12 lg:mt-20">
+          <aside className="col-span-12 lg:col-span-3" aria-label="Fiche de l’œuvre">
+            <dl className="border-t border-ivory/30">
+              <div className="border-b border-ivory/15 py-3">
+                <dt className="meta">Format</dt>
+                <dd className="mt-1 text-sm text-ivory">{project.format}</dd>
+              </div>
+              {contribution && (
+                <div className="border-b border-ivory/15 py-3">
+                  <dt className="meta">Contribution d’Imelda</dt>
+                  <dd className="mt-1 text-sm text-ivory">{contribution}</dd>
                 </div>
               )}
+              {credits.map((credit, idx) => (
+                <div key={idx} className="border-b border-ivory/15 py-3">
+                  <dt className="meta">{credit.role}</dt>
+                  <dd className="mt-1 text-sm text-ivory">
+                    {credit.name ?? <span className="text-ash">À renseigner</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {project.contributionStatus === "to-confirm" && (
+              <div className="mt-4">
+                <PendingBadge label="Contribution et crédits exacts à confirmer" />
+              </div>
+            )}
+          </aside>
 
+          <div className="col-span-12 lg:col-span-7 lg:col-start-5">
+            <Reveal>
+              <p className="font-serif text-3xl font-light italic leading-snug sm:text-5xl">
+                {project.shortNature}
+              </p>
+              {showSynopsis && (
+                <div className="mt-10">
+                  <p className="meta">Présentation</p>
+                  {project.synopsis ? (
+                    <p className="mt-3 max-w-2xl text-base leading-[1.8] text-ivory/90">
+                      {project.synopsis}
+                    </p>
+                  ) : (
+                    <div className="mt-3">
+                      <PendingBadge label="Synopsis à renseigner" />
+                    </div>
+                  )}
+                </div>
+              )}
               {project.editorialNotes && (
                 <DevNote>
-                  <p className="mt-6 border-l border-bordeaux/60 pl-4 text-sm text-ash">
+                  <p className="mt-6 border-l border-bordeaux pl-4 text-sm text-ash">
                     Note interne : {project.editorialNotes}
                   </p>
                 </DevNote>
               )}
-            </div>
-          )}
-
-          {showCredits && (
-            <div className={showSynopsis ? "lg:col-span-5" : "lg:col-span-6"}>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
-                Crédits de production
-              </h2>
-              <dl className="mt-4 divide-y divide-ivory/10 border-y border-ivory/10">
-                {credits.map((credit, idx) => (
-                  <div key={idx} className="flex justify-between gap-4 py-3 text-sm">
-                    <dt className="text-ash">{credit.role}</dt>
-                    <dd className="text-right text-ivory">
-                      {credit.name ?? <span className="text-ash">À renseigner</span>}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Vidéos (bandes-annonces, extraits, Drive, TikTok) */}
-      {videos.length > 0 && (
-        <section className="mt-16 space-y-10 border-t border-ivory/10 pt-12">
-          <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
-            Médias & extraits
-          </h2>
-          <div className="grid gap-8 md:grid-cols-2">
-            {videos.map((video, idx) => (
-              <VideoEmbed key={idx} video={video} />
-            ))}
+            </Reveal>
           </div>
         </section>
-      )}
 
-      {/* Cas spécifique : web-série */}
-      {project.episodes && project.episodes.length > 0 && (
-        <div className="mt-16">
-          <SeriesEpisodesPlayer episodes={project.episodes} />
-        </div>
-      )}
+        {/* Vidéos (bandes-annonces, extraits, Drive, TikTok) */}
+        {videos.length > 0 && (
+          <section className="mt-20 lg:mt-28" aria-labelledby="medias-titre">
+            <div className="rule-strong" />
+            <div className="flex items-baseline justify-between pt-4">
+              <h2 id="medias-titre" className="font-serif text-3xl font-light italic sm:text-4xl">
+                À voir
+              </h2>
+              <p className="meta">
+                {videos.length} {videos.length > 1 ? "médias" : "média"}
+              </p>
+            </div>
+            <div
+              className={
+                videos.length === 1
+                  ? "mt-8 max-w-4xl"
+                  : "mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2"
+              }
+            >
+              {videos.map((video, idx) => (
+                <VideoEmbed key={idx} video={video} />
+              ))}
+            </div>
+          </section>
+        )}
 
-      {/* Cas spécifique : photographie narrative */}
-      {project.narrativeGallery && project.narrativeGallery.length > 0 && (
-        <div className="mt-16">
-          <BornQueensEditorial items={project.narrativeGallery} />
-        </div>
-      )}
+        {/* Cas spécifique : web-série */}
+        {project.episodes && project.episodes.length > 0 && (
+          <div className="mt-20 lg:mt-28">
+            <SeriesEpisodesPlayer episodes={project.episodes} />
+          </div>
+        )}
 
-      <div className="mt-20 border-t border-ivory/10 pt-10">
-        <Link
-          href="/portfolio"
-          className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:text-bordeaux-soft"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Revenir à l’ensemble des œuvres
-        </Link>
+        {/* Cas spécifique : photographie narrative */}
+        {project.narrativeGallery && project.narrativeGallery.length > 0 && (
+          <div className="mt-20 lg:mt-28">
+            <BornQueensEditorial items={project.narrativeGallery} />
+          </div>
+        )}
+
+        {/* Navigation vers les autres œuvres */}
+        <nav aria-label="Autres œuvres" className="mt-28 lg:mt-40">
+          <div className="rule-strong" />
+          <div className="grid gap-6 pt-6 md:grid-cols-2">
+            <Link href={`/portfolio/${previous.slug}`} className="group block py-2">
+              <p className="meta">← Précédente</p>
+              <p className="title-soft mt-2 font-serif text-4xl font-light italic transition-colors group-hover:text-bordeaux-soft sm:text-5xl">
+                {previous.title}
+              </p>
+            </Link>
+            <Link href={`/portfolio/${next.slug}`} className="group block py-2 md:text-right">
+              <p className="meta">Suivante →</p>
+              <p className="title-soft mt-2 font-serif text-4xl font-light italic transition-colors group-hover:text-bordeaux-soft sm:text-5xl">
+                {next.title}
+              </p>
+            </Link>
+          </div>
+
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-1 border-t border-ivory/15 pt-4">
+            {others.map((other) => (
+              <li key={other.slug}>
+                <Link
+                  href={`/portfolio/${other.slug}`}
+                  className="inline-flex min-h-11 items-center text-sm text-ash transition-colors hover:text-ivory"
+                >
+                  <span className="title-soft block">{other.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </article>
   );

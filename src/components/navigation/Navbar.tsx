@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { mainNavigation } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
@@ -15,10 +14,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const links = mainNavigation.filter((item) => item.href !== "/contact");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,57 +44,50 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-40 px-3 sm:px-6">
-        <div
-          className={cn(
-            "mx-auto flex max-w-[88rem] items-center justify-between rounded-full border py-2 pl-6 pr-2.5 backdrop-blur-md transition-colors duration-500",
-            scrolled ? "border-ivory/15 bg-obsidian/85" : "border-ivory/10 bg-obsidian/45"
-          )}
-        >
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500",
+          scrolled
+            ? "border-ivory/15 bg-obsidian/90 backdrop-blur-sm"
+            : "border-transparent bg-transparent"
+        )}
+      >
+        <div className="page-frame flex h-16 items-center justify-between">
           <Link
             href="/"
-            className="font-display text-base font-bold tracking-tight text-ivory transition-opacity hover:opacity-80 sm:text-lg"
+            className="font-serif text-lg font-medium tracking-[0.22em] text-ivory sm:text-xl"
           >
             {siteConfig.name}
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn(
-                  "rounded-full px-4 py-2 text-sm transition-colors",
-                  isActive(item.href)
-                    ? "bg-ivory/10 text-ivory"
-                    : "text-ivory/65 hover:bg-ivory/5 hover:text-ivory"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              aria-current={isActive("/contact") ? "page" : undefined}
-              className={cn(
-                "ml-2 rounded-full border px-5 py-2 text-sm transition-colors",
-                isActive("/contact")
-                  ? "border-ivory bg-ivory text-obsidian"
-                  : "border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-obsidian"
-              )}
-            >
-              Contact
-            </Link>
+          <nav aria-label="Navigation principale" className="hidden items-center gap-9 md:flex">
+            {mainNavigation
+              .filter((item) => item.href !== "/")
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "border-b py-1 text-[0.8125rem] tracking-[0.06em] transition-colors",
+                    isActive(item.href)
+                      ? "border-bordeaux-soft text-ivory"
+                      : "border-transparent text-ivory/70 hover:text-ivory"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
           </nav>
 
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Ouvrir le menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory md:hidden"
+            aria-expanded={mobileOpen}
+            className="meta meta-strong inline-flex h-11 items-center md:hidden"
           >
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            Menu
           </button>
         </div>
       </header>
@@ -111,45 +102,48 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-obsidian px-6 py-8 md:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-obsidian md:hidden"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-display text-base font-bold tracking-tight text-ivory">
+            <div className="page-frame flex h-16 w-full items-center justify-between">
+              <span className="font-serif text-lg font-medium tracking-[0.22em] text-ivory">
                 {siteConfig.name}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Fermer le menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory"
+                className="meta meta-strong inline-flex h-11 items-center"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                Fermer
               </button>
             </div>
 
-            <nav aria-label="Menu mobile" className="flex flex-col gap-3">
-              {mainNavigation.map((item, idx) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, x: -14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.06 * idx, duration: 0.35 }}
-                >
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={cn(
-                      "block font-display text-3xl font-bold uppercase tracking-tight transition-colors",
-                      isActive(item.href) ? "text-bordeaux-soft" : "text-ivory hover:text-bordeaux-soft"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
-              ))}
+            <nav
+              aria-label="Menu mobile"
+              className="page-frame flex w-full flex-1 flex-col justify-center"
+            >
+              <ul className="border-t border-ivory/20">
+                {mainNavigation.map((item, idx) => (
+                  <li key={item.href} className="border-b border-ivory/20">
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={cn(
+                        "flex min-h-[4.25rem] items-baseline gap-5 py-3 font-serif text-4xl font-light transition-colors",
+                        isActive(item.href) ? "italic text-bordeaux-soft" : "text-ivory"
+                      )}
+                    >
+                      <span className="meta w-6">{String(idx + 1).padStart(2, "0")}</span>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
 
-            <p className="text-sm text-ash">{siteConfig.role}</p>
+            <p className="meta page-frame w-full pb-8">
+              {siteConfig.role} — {siteConfig.location}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

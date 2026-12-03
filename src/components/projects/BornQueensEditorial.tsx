@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Maximize2 } from "lucide-react";
 import type { NarrativePhotoItem } from "@/data/projects";
 import { isDev } from "@/lib/env";
 import { PendingBadge } from "@/components/ui/PendingBadge";
 import { DevNote } from "@/components/ui/DevNote";
 import { LightboxViewer, type LightboxImageItem } from "@/components/gallery/LightboxGallery";
+import { cn } from "@/lib/utils";
+
+// Cadrages alternés pour un rythme de planche photographique
+const ratios = ["aspect-[4/5]", "aspect-[4/3]", "aspect-[3/4]"];
 
 export function BornQueensEditorial({ items }: { items: NarrativePhotoItem[] }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -32,78 +35,92 @@ export function BornQueensEditorial({ items }: { items: NarrativePhotoItem[] }) 
   };
 
   return (
-    <section className="space-y-16 border-t border-ivory/10 pt-14">
-      <div className="max-w-2xl">
-        <p className="tag">
-          Narration visuelle & écriture
-        </p>
-        <h2 className="mt-3 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-4xl">
-          L’image et le mot en dialogue
+    <section aria-labelledby="planches-titre">
+      <div className="rule-strong" />
+      <div className="grid gap-4 pt-4 md:grid-cols-12 md:gap-8">
+        <h2
+          id="planches-titre"
+          className="font-serif text-3xl font-light italic sm:text-4xl md:col-span-6"
+        >
+          L’image et le mot en regard
         </h2>
-        <p className="mt-4 text-sm leading-relaxed text-ash">
-          Dans BORN QUEENS, la contribution d’Imelda BATAMOUSSI porte exclusivement sur
-          l’écriture des textes qui accompagnent et prolongent la lecture des photographies.
+        <p className="max-w-md text-sm leading-relaxed text-ash md:col-span-5 md:col-start-8">
+          Les photographies sont celles du projet. La contribution d’Imelda BATAMOUSSI porte
+          exclusivement sur l’écriture des textes qui les accompagnent et prolongent leur lecture.
         </p>
       </div>
 
-      <div className="space-y-20">
-        {visibleItems.map((item, idx) => (
-          <article key={item.id} className="grid items-center gap-10 lg:grid-cols-12">
-            <div className={idx % 2 === 1 ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
-                {item.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => openLightbox(item.id)}
-                    aria-label={`Agrandir : ${item.imageAlt}`}
-                    className="group absolute inset-0 block h-full w-full"
-                  >
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center bg-obsidian/70 text-ivory opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <Maximize2 className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                ) : (
-                  <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-                    <span className="font-serif text-3xl text-ivory/25">{item.captionTitle}</span>
-                    <DevNote>
-                      <span className="mt-2 text-xs text-ash">
-                        Photographie officielle à intégrer (droits vérifiés)
+      <div className="mt-16 space-y-24 lg:space-y-32">
+        {visibleItems.map((item, idx) => {
+          const flipped = idx % 2 === 1;
+          return (
+            <article key={item.id} className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+              <div
+                className={cn(
+                  flipped ? "lg:order-2 lg:col-span-6 lg:col-start-7" : "lg:col-span-7"
+                )}
+              >
+                <div className={cn("plate", ratios[idx % ratios.length])}>
+                  {item.imageUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(item.id)}
+                      aria-label={`Agrandir : ${item.imageAlt}`}
+                      className="plate-link absolute inset-0 block h-full w-full"
+                    >
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                    </button>
+                  ) : (
+                    <div className="plate-empty" role="img" aria-label={item.imageAlt}>
+                      <span className="font-serif text-3xl font-light italic text-ivory/35">
+                        {item.captionTitle}
                       </span>
-                    </DevNote>
-                  </div>
+                      <DevNote>
+                        <span className="meta">Photographie officielle à intégrer (droits vérifiés)</span>
+                      </DevNote>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  "pb-2",
+                  flipped ? "lg:order-1 lg:col-span-5" : "lg:col-span-5 lg:col-start-8"
+                )}
+              >
+                <p className="meta">
+                  <span className="meta-strong">{String(idx + 1).padStart(2, "0")}</span> —{" "}
+                  {item.captionTitle}
+                </p>
+                {item.textExcerpt ? (
+                  <>
+                    <p className="meta mt-6">Texte d’Imelda BATAMOUSSI</p>
+                    <blockquote className="mt-3 border-l border-bordeaux pl-6 font-serif text-3xl font-light italic leading-[1.2] text-ivory">
+                      {item.textExcerpt}
+                    </blockquote>
+                  </>
+                ) : (
+                  <DevNote>
+                    <div className="mt-4 border-l border-ivory/20 pl-6">
+                      <PendingBadge label="Texte original d'Imelda à intégrer" />
+                      <p className="mt-3 text-sm text-ash">
+                        Espace réservé au texte d’accompagnement authentique rédigé par Imelda
+                        BATAMOUSSI.
+                      </p>
+                    </div>
+                  </DevNote>
                 )}
               </div>
-            </div>
-
-            <div className={idx % 2 === 1 ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
-              <p className="tag">
-                {item.captionTitle}
-              </p>
-              {item.textExcerpt ? (
-                <blockquote className="mt-4 border-l border-bordeaux pl-6 font-serif text-2xl italic leading-relaxed text-ivory">
-                  {item.textExcerpt}
-                </blockquote>
-              ) : (
-                <DevNote>
-                  <div className="mt-4 border-l border-ivory/15 pl-6">
-                    <PendingBadge label="Texte original d'Imelda à intégrer" />
-                    <p className="mt-3 text-sm text-ash">
-                      Espace réservé au texte d’accompagnement authentique rédigé par Imelda
-                      BATAMOUSSI.
-                    </p>
-                  </div>
-                </DevNote>
-              )}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       {lightboxIndex !== null && (

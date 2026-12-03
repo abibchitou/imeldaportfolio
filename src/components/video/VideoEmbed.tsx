@@ -12,7 +12,7 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
   if (!video.url) {
     if (!isDev) return null;
     return (
-      <div className="flex aspect-video flex-col items-center justify-center rounded-3xl border border-ivory/10 bg-charcoal p-6 text-center">
+      <div className="flex aspect-video flex-col items-center justify-center border border-ivory/15 bg-charcoal p-6 text-center">
         <Film className="mb-3 h-7 w-7 text-bordeaux-soft" />
         <p className="font-serif text-xl text-ivory">{video.title}</p>
         <p className="mt-2 max-w-md text-xs text-ash">
@@ -40,8 +40,8 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
 
     return (
       <div className="space-y-3">
-        <p className="text-xs uppercase tracking-[0.2em] text-ash">{video.title}</p>
-        <div className="relative aspect-video overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
+        <p className="meta">{video.title}</p>
+        <div className="relative aspect-video overflow-hidden border border-ivory/15 bg-charcoal">
           {activated ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
@@ -62,10 +62,10 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
                 src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
                 alt={video.title}
                 loading="lazy"
-                className="h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover opacity-75 transition-transform duration-[1400ms] group-hover:scale-[1.03]"
               />
               <span className="absolute inset-0 bg-obsidian/45 transition-colors group-hover:bg-obsidian/25" />
-              <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-ivory/40 bg-obsidian/70 text-ivory transition-transform duration-300 group-hover:scale-110 group-hover:border-bordeaux">
+              <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-ivory/60 bg-obsidian/70 text-ivory transition-colors duration-300 group-hover:border-ivory group-hover:bg-ivory group-hover:text-obsidian">
                 <Play className="ml-0.5 h-6 w-6" />
               </span>
             </button>
@@ -80,18 +80,18 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.2em] text-ash">{video.title}</p>
+          <p className="meta">{video.title}</p>
           <a
             href={video.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-ivory hover:text-bordeaux-soft"
+            className="inline-flex items-center gap-1.5 text-sm text-ivory hover:text-bordeaux-soft"
           >
             Ouvrir sur Drive <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
         {previewUrl && (
-          <div className="aspect-video overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
+          <div className="aspect-video overflow-hidden border border-ivory/15 bg-charcoal">
             <iframe
               src={previewUrl}
               title={video.title}
@@ -114,10 +114,10 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
       className="group flex items-center justify-between border border-ivory/15 bg-charcoal px-6 py-5 transition-colors hover:border-bordeaux"
     >
       <div>
-        <p className="tag">TikTok</p>
+        <p className="meta">TikTok</p>
         <p className="mt-1 font-serif text-2xl text-ivory">{video.title}</p>
       </div>
-      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ash transition-colors group-hover:text-ivory">
+      <span className="inline-flex items-center gap-2 text-sm text-ash transition-colors group-hover:text-ivory">
         Découvrir <ExternalLink className="h-4 w-4" />
       </span>
     </a>

@@ -12,57 +12,63 @@ export const metadata: Metadata = {
 };
 
 export default function CreativeUniversePage() {
-  // En production, seules les entrées réellement renseignées sont affichées.
+  // En production, seules les entrées réellement renseignées sont affichées :
+  // aucune section vide n'est présentée pour « remplir » la page.
   const entries = creativeUniverseEntries.filter(
     (entry) => isDev || entry.content || entry.imageUrl
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
+    <div className="page-frame pb-12 pt-32 lg:pt-40">
       <Reveal>
-        <p className="tag">Univers créatif</p>
-        <h1 className="mt-4 max-w-3xl font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
-          Coulisses, images & écriture
+        <p className="meta">Univers créatif</p>
+        <h1 className="section-title mt-4 max-w-5xl text-[clamp(3rem,9vw,8.5rem)]">
+          Coulisses, images <em>&amp; écriture</em>
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ash">
-          Un espace évolutif dédié aux photographies de tournage, aux coulisses des
-          productions, aux inspirations visuelles et aux extraits d’écriture d’Imelda
-          BATAMOUSSI.
-        </p>
       </Reveal>
 
       {entries.length === 0 ? (
         <Reveal>
-          <p className="mt-16 max-w-xl border-l border-bordeaux pl-6 font-serif text-2xl italic leading-relaxed text-ivory/90">
-            Cet espace s’enrichira progressivement : coulisses, images et fragments d’écriture
-            viendront bientôt le composer.
-          </p>
+          <div className="mt-20 grid-asym gap-y-6">
+            <div className="col-span-12 lg:col-span-7 lg:col-start-5">
+              <div className="rule-strong" />
+              <p className="mt-8 font-serif text-3xl font-light italic leading-snug sm:text-5xl">
+                Cet espace s’enrichira progressivement : coulisses, images et fragments
+                d’écriture viendront bientôt le composer.
+              </p>
+            </div>
+          </div>
         </Reveal>
       ) : (
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
+        <div className="mt-20 border-t border-ivory/30">
           {entries.map((entry, idx) => (
-            <Reveal key={entry.id} delay={0.07 * idx}>
-              <article className="flex h-full flex-col rounded-3xl border border-ivory/10 bg-charcoal">
-                {entry.imageUrl && (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <Image
-                      src={entry.imageUrl}
-                      alt={entry.imageAlt ?? entry.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <div className="p-8">
-                  <p className="tag">
-                    {entry.label}
-                  </p>
-                  <h2 className="mt-3 font-display font-bold uppercase tracking-tight text-3xl text-ivory">{entry.title}</h2>
+            <Reveal key={entry.id}>
+              <article className="grid-asym gap-y-6 border-b border-ivory/15 py-12">
+                <p className="meta col-span-12 lg:col-span-2">
+                  <span className="meta-strong">{String(idx + 1).padStart(2, "0")}</span> —{" "}
+                  {entry.label}
+                </p>
+                <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+                  <h2 className="font-serif text-4xl font-light italic leading-none sm:text-6xl">
+                    {entry.title}
+                  </h2>
+                  {entry.imageUrl && (
+                    <div className="plate mt-8 aspect-[16/10]">
+                      <Image
+                        src={entry.imageUrl}
+                        alt={entry.imageAlt ?? entry.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 70vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                   {entry.content ? (
-                    <p className="mt-4 text-sm leading-relaxed text-ivory/85">{entry.content}</p>
+                    <p className="mt-8 max-w-2xl text-base leading-[1.8] text-ivory/85">
+                      {entry.content}
+                    </p>
                   ) : (
-                    <div className="mt-5">
+                    <div className="mt-6">
                       <PendingBadge label="Contenu authentique à ajouter ultérieurement" />
                     </div>
                   )}

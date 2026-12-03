@@ -29,7 +29,7 @@ const courier = Courier_Prime({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0B",
+  themeColor: "#11100F",
 };
 
 export const metadata: Metadata = {

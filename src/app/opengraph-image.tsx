@@ -15,13 +15,13 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: 80,
-          background: "linear-gradient(180deg, #151515 0%, #0B0B0B 100%)",
-          color: "#F1EDE5",
+          background: "#11100F",
+          color: "#E9E2D7",
         }}
       >
-        <div style={{ width: 80, height: 3, background: "#762D36", marginBottom: 32, display: "flex" }} />
+        <div style={{ width: 1040, height: 1, background: "#E9E2D7", opacity: 0.3, marginBottom: 40, display: "flex" }} />
         <div style={{ fontSize: 84, letterSpacing: 8, display: "flex" }}>IMELDA BATAMOUSSI</div>
-        <div style={{ fontSize: 28, letterSpacing: 8, color: "#929292", marginTop: 20, display: "flex" }}>
+        <div style={{ fontSize: 28, letterSpacing: 8, color: "#8C8983", marginTop: 20, display: "flex" }}>
           SCÉNARISTE · AUTRICE
         </div>
       </div>

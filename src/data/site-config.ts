@@ -23,6 +23,7 @@ export const siteConfig = {
   name: "IMELDA BATAMOUSSI",
   role: "SCÉNARISTE · AUTRICE",
   siteUrl: resolveSiteUrl(),
+  location: "Bénin",
   tagline: "Des histoires qui interrogent le réel et révèlent l'humain.",
   shortBio:
     "Je suis Imelda BATAMOUSSI, scénariste béninoise. J'explore les histoires, les imaginaires et les expériences humaines à travers différents formats narratifs.",
@@ -40,7 +41,8 @@ export const siteConfig = {
     { label: "YouTube", href: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || null },
   ] as SocialLink[],
   media: {
-    heroPortrait: null as string | null, // ex: "/images/portraits/imelda-hero.jpg"
-    aboutPortrait: null as string | null, // ex: "/images/portraits/imelda-about.jpg"
+    heroPortrait: null as string | null, // portrait principal, ex: "/images/portraits/imelda-hero.jpg"
+    secondaryPortrait: null as string | null, // portrait secondaire (section Parcours), ex: "/images/portraits/imelda-parcours.jpg"
+    aboutPortrait: null as string | null, // page À propos, ex: "/images/portraits/imelda-about.jpg"
   },
 };

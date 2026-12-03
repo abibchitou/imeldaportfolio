@@ -15,8 +15,8 @@ type Status = "idle" | "sending" | "success" | "error";
 const EMPTY_FORM: FormState = { name: "", email: "", subject: "", message: "" };
 
 const fieldClass =
-  "mt-2 w-full rounded-2xl border border-ivory/20 bg-charcoal px-4 py-3 text-base text-ivory focus:border-ivory focus:outline-none aria-[invalid=true]:border-bordeaux-soft sm:text-sm";
-const labelClass = "block text-xs uppercase tracking-[0.2em] text-ash";
+  "mt-1 w-full rounded-none border-0 border-b border-ivory/40 bg-transparent px-0 py-3 text-base text-ivory placeholder:text-ash focus:border-ivory focus:outline-none aria-[invalid=true]:border-bordeaux-soft";
+const labelClass = "meta block";
 
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -68,9 +68,9 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="border border-bordeaux/50 bg-charcoal p-8">
+      <div role="status" className="border-t border-ivory/30 pt-8">
         <CircleCheck className="h-7 w-7 text-bordeaux-soft" aria-hidden="true" />
-        <h3 className="mt-4 font-display font-bold uppercase tracking-tight text-3xl text-ivory">Message envoyé</h3>
+        <h3 className="mt-4 font-serif font-light italic text-4xl text-ivory">Message envoyé</h3>
         <p className="mt-3 text-sm leading-relaxed text-ash">
           Merci {form.name}. Votre message « {form.subject} » a bien été transmis à Imelda
           BATAMOUSSI, qui vous répondra à l’adresse {form.email}.
@@ -82,7 +82,7 @@ export function ContactForm() {
             setForm(EMPTY_FORM);
             setErrors({});
           }}
-          className="mt-6 min-h-11 rounded-full border border-ivory/25 px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-ivory hover:border-bordeaux"
+          className="mt-6 min-h-11 rounded-none border border-ivory/40 px-5 py-2.5 text-sm text-ivory hover:border-ivory"
         >
           Écrire un autre message
         </button>
@@ -201,7 +201,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-12 rounded-full border border-ivory bg-ivory px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-obsidian transition-colors hover:border-bordeaux hover:bg-bordeaux hover:text-ivory disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-12 rounded-none border border-ivory bg-ivory px-8 py-3.5 text-sm font-medium tracking-[0.08em] text-obsidian transition-colors hover:bg-transparent hover:text-ivory disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
       </button>

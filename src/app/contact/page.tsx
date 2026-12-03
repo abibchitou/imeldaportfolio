@@ -22,11 +22,11 @@ function ContactRow({
   children: ReactNode;
 }) {
   return (
-    <div className="border-t border-ivory/10 pt-6">
-      <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-ash">
+    <div className="border-t border-ivory/25 pt-4">
+      <div className="meta flex items-center gap-3">
         {icon} {label}
       </div>
-      <div className="mt-2 text-base text-ivory">{children}</div>
+      <div className="mt-2 font-serif text-2xl font-light text-ivory">{children}</div>
     </div>
   );
 }
@@ -40,16 +40,16 @@ export default function ContactPage() {
   const activeSocials = siteConfig.socials.filter((s) => Boolean(s.href));
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
+    <div className="page-frame pb-12 pt-32 lg:pt-40">
       <Reveal>
-        <p className="tag">Contact</p>
-        <h1 className="mt-4 max-w-3xl font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
-          Et si nous racontions une nouvelle histoire ?
+        <p className="meta">Contact</p>
+        <h1 className="section-title mt-4 max-w-5xl text-[clamp(3rem,8.5vw,8rem)]">
+          Et si nous racontions une <em>nouvelle histoire&nbsp;?</em>
         </h1>
       </Reveal>
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-5">
+      <div className="mt-20 grid gap-14 lg:grid-cols-12">
+        <div className="space-y-8 lg:col-span-4">
           {(email || isDev) && (
             <ContactRow icon={<Mail className="h-4 w-4 text-bordeaux-soft" aria-hidden="true" />} label="Email professionnel">
               {email ? (
@@ -92,8 +92,8 @@ export default function ContactPage() {
           )}
 
           {(activeSocials.length > 0 || isDev) && (
-            <div className="border-t border-ivory/10 pt-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-ash">Réseaux sociaux</p>
+            <div className="border-t border-ivory/25 pt-4">
+              <p className="meta">Réseaux sociaux</p>
               {activeSocials.length > 0 ? (
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                   {activeSocials.map((s) => (
@@ -115,7 +115,7 @@ export default function ContactPage() {
           )}
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:col-start-6">
           <ContactForm />
         </div>
       </div>

@@ -1,47 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0b0b0b;
-  --color-charcoal: #151515;
-  --color-ivory: #f1ede5;
-  --color-ash: #929292;
-  /* Bordeaux : fonds, filets, bordures */
-  --color-bordeaux: #762d36;
-  /* Bordeaux éclairci : texte et icônes (contraste ≥ 4,5:1 sur fond noir) */
-  --color-bordeaux-soft: #cc6c79;
+  --color-obsidian: #11100f; /* noir encré */
+  --color-charcoal: #25211f; /* charbon */
+  --color-ivory: #e9e2d7; /* ivoire papier */
+  --color-ash: #8c8983; /* gris minéral */
+  --color-bordeaux: #792f39; /* accent : filets, aplats ponctuels */
+  /* Bordeaux éclairci pour le texte sur fond sombre (contraste ≥ 4,5:1) */
+  --color-bordeaux-soft: #cf7a86;
 }
 
 /* Les variables des polices sont définies par next/font dans layout.tsx */
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
-  /* Titres : police de machine à écrire, clin d'œil au format du scénario */
-  --font-display: var(--font-courier), "Courier New", monospace;
+  /* Courier Prime : uniquement les détails inspirés du scénario */
+  --font-script: var(--font-courier), "Courier New", monospace;
 }
 
 @layer base {
   html {
-    background-color: #0b0b0b;
-    color: #f1ede5;
+    background-color: #11100f;
+    color: #e9e2d7;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #762d36;
-    color: #f1ede5;
-  }
-
-  body {
-    background-image:
-      radial-gradient(42rem 30rem at 105% -5%, rgba(118, 45, 54, 0.4), transparent 70%),
-      radial-gradient(36rem 28rem at -12% 55%, rgba(118, 45, 54, 0.18), transparent 70%);
-    background-attachment: fixed;
+    background-color: #792f39;
+    color: #e9e2d7;
   }
 
   :focus-visible {
-    outline: 1px solid #f1ede5;
+    outline: 1px solid #e9e2d7;
     outline-offset: 3px;
   }
 
@@ -49,37 +42,212 @@
     html {
       scroll-behavior: auto;
     }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-.editorial-rule {
+/* ───────── Mise en page ───────── */
+
+/* Colonne de lecture : marges généreuses, largeur maximale contrôlée */
+.page-frame {
+  margin-inline: auto;
+  max-width: 96rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .page-frame {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Grille asymétrique à 12 colonnes (une seule colonne sur mobile) */
+.grid-asym {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .grid-asym {
+    column-gap: 2rem;
+  }
+}
+
+/* ───────── Séparateurs éditoriaux ───────── */
+
+.rule {
   height: 1px;
-  background: linear-gradient(90deg, rgba(241, 237, 229, 0.18) 0%, rgba(241, 237, 229, 0.04) 100%);
+  width: 100%;
+  background: rgba(233, 226, 215, 0.22);
+}
+.rule-strong {
+  height: 1px;
+  width: 100%;
+  background: #e9e2d7;
+}
+.rule-accent {
+  height: 1px;
+  width: 4rem;
+  background: #792f39;
+}
+.on-paper .rule {
+  background: rgba(17, 16, 15, 0.25);
 }
 
-/* Étiquette en pastille (catégories, formats, rubriques) */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  background: rgba(118, 45, 54, 0.3);
-  padding: 0.3rem 0.85rem;
+/* ───────── Typographie ───────── */
+
+/* Métadonnée : référence, numéro, indication de séquence (Courier Prime) */
+.meta {
+  font-family: var(--font-script);
   font-size: 0.75rem;
-  line-height: 1.2;
-  color: #f1ede5;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c8983;
 }
-.tag::before {
-  content: "";
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 9999px;
-  background: #cc6c79;
+.meta-strong {
+  color: #e9e2d7;
 }
 
-/* Carte sombre avec lueur bordeaux en pied */
-.glow-card {
-  background:
-    radial-gradient(120% 90% at 50% 125%, rgba(118, 45, 54, 0.55) 0%, rgba(118, 45, 54, 0) 60%),
-    #151213;
+/* Titre de section : grand, serif léger */
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 9vw, 8rem);
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Titre d'œuvre en casse de phrase (« Avenir sans violence ») */
+.title-soft {
+  text-transform: lowercase;
+}
+.title-soft::first-letter {
+  text-transform: uppercase;
+}
+
+/* Lien textuel souligné, sans bouton */
+.link-text {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid currentColor;
+  padding-block: 0.25rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: color 0.4s ease, gap 0.4s ease;
+}
+.link-text:hover {
+  color: #cf7a86;
+  gap: 1.1rem;
+}
+.on-paper .link-text:hover {
+  color: #792f39;
+}
+
+/* ───────── Compositions photographiques ───────── */
+
+.plate {
+  position: relative;
+  overflow: hidden;
+  background: #25211f;
+}
+.plate img {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+}
+a:hover > .plate img,
+a:focus-visible > .plate img,
+.plate-link:hover img,
+.plate-link:focus-visible img {
+  transform: scale(1.045);
+}
+
+/* Emplacement temporaire : cadre de film, aucune fausse photographie */
+.plate-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: #25211f;
+}
+.plate-empty::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgba(233, 226, 215, 0.14);
+}
+.on-paper .plate-empty {
+  background: #d9d0c2;
+}
+.on-paper .plate-empty::before {
+  border-color: rgba(17, 16, 15, 0.2);
+}
+
+/* Surface ivoire ponctuelle */
+.on-paper {
+  background: #e9e2d7;
+  color: #11100f;
+}
+.on-paper .meta {
+  color: #5d5953;
+}
+
+/* Lettrine éditoriale */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 5.2em;
+  line-height: 0.78;
+  padding: 0.06em 0.12em 0 0;
+  color: #792f39;
+}
+
+/* Ligne de format (accueil) */
+.format-row {
+  transition: background-color 0.5s ease, color 0.5s ease, padding 0.5s ease;
+}
+a.format-row:hover,
+a.format-row:focus-visible {
+  background-color: #e9e2d7;
+  color: #11100f;
+  padding-inline: 1.25rem;
+}
+a.format-row:hover .meta,
+a.format-row:focus-visible .meta {
+  color: #792f39;
+}
+
+/* Informations qui apparaissent au survol (visibles en permanence sur écran tactile) */
+@media (hover: hover) {
+  .reveal-on-hover {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.6s ease;
+  }
+  .group:hover .reveal-on-hover,
+  .group:focus-visible .reveal-on-hover {
+    opacity: 1;
+  }
+}
+
+/* Voile sombre au pied d'une photographie, pour la lisibilité du titre */
+.scrim-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 16, 15, 0.82) 0%, rgba(17, 16, 15, 0.25) 45%, rgba(17, 16, 15, 0) 70%);
+  pointer-events: none;
 }

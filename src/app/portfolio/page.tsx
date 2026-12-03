@@ -10,21 +10,25 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
+  const total = projects.length;
+
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
+    <div className="page-frame pb-12 pt-32 lg:pt-40">
       <Reveal>
-        <p className="tag">
-          Portfolio
-        </p>
-        <h1 className="mt-4 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
-          Œuvres & Collaborations
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ash">
-          Longs-métrages, web-série, podcast et écriture pour photographie narrative.
-        </p>
+        <div className="grid-asym gap-y-8">
+          <div className="col-span-12 lg:col-span-9">
+            <p className="meta">Archive — {String(total).padStart(2, "0")} œuvres</p>
+            <h1 className="section-title mt-4 text-[clamp(3.5rem,12vw,11rem)]">
+              Archive <em>des œuvres</em>
+            </h1>
+          </div>
+          <p className="col-span-12 max-w-md self-end text-base leading-relaxed text-ivory/75 md:col-span-6 lg:col-span-3">
+            Longs-métrages, web-série, podcast et écriture pour photographie narrative.
+          </p>
+        </div>
       </Reveal>
 
-      <div className="mt-14">
+      <div className="mt-16">
         <PortfolioGrid projects={projects} />
       </div>
     </div>
