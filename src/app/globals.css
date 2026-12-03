@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0b0b;
+  --color-charcoal: #151515;
+  --color-ivory: #f1ede5;
+  --color-ash: #929292;
+  /* Bordeaux : fonds, filets, bordures */
+  --color-bordeaux: #762d36;
+  /* Bordeaux éclairci : texte et icônes (contraste ≥ 4,5:1 sur fond noir) */
+  --color-bordeaux-soft: #cc6c79;
+}
+
+/* Les variables des polices sont définies par next/font dans layout.tsx */
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0b0b0b;
+    color: #f1ede5;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #762d36;
+    color: #f1ede5;
+  }
+
+  :focus-visible {
+    outline: 1px solid #f1ede5;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(241, 237, 229, 0.18) 0%, rgba(241, 237, 229, 0.04) 100%);
+}
