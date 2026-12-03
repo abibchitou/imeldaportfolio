@@ -13,10 +13,10 @@ export default function PortfolioPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.26em] text-bordeaux-soft">
+        <p className="tag">
           Portfolio
         </p>
-        <h1 className="mt-4 font-serif text-5xl font-light text-ivory sm:text-7xl">
+        <h1 className="mt-4 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
           Œuvres & Collaborations
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-ash">

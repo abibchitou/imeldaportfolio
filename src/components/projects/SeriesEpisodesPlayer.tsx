@@ -16,7 +16,7 @@ export function SeriesEpisodesPlayer({ episodes }: { episodes: SeriesEpisode[] }
 
   return (
     <section className="border-t border-ivory/10 pt-12">
-      <h2 className="text-xs uppercase tracking-[0.22em] text-bordeaux-soft">
+      <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
         Épisodes ({episodes.length})
       </h2>
 
@@ -35,7 +35,7 @@ export function SeriesEpisodesPlayer({ episodes }: { episodes: SeriesEpisode[] }
               }}
             />
           ) : (
-            <div className="flex aspect-video items-center justify-center border border-ivory/10 bg-charcoal p-6 text-center">
+            <div className="flex aspect-video items-center justify-center rounded-3xl border border-ivory/10 bg-charcoal p-6 text-center">
               <p className="font-serif text-xl text-ivory/80">Cet épisode sera bientôt disponible.</p>
             </div>
           )}

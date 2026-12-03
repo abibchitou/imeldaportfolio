@@ -42,8 +42,8 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.26em] text-bordeaux-soft">Contact</p>
-        <h1 className="mt-4 max-w-3xl font-serif text-5xl font-light text-ivory sm:text-7xl">
+        <p className="tag">Contact</p>
+        <h1 className="mt-4 max-w-3xl font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
           Et si nous racontions une nouvelle histoire ?
         </h1>
       </Reveal>

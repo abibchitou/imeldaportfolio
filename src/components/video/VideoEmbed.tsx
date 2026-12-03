@@ -12,7 +12,7 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
   if (!video.url) {
     if (!isDev) return null;
     return (
-      <div className="flex aspect-video flex-col items-center justify-center border border-ivory/10 bg-charcoal p-6 text-center">
+      <div className="flex aspect-video flex-col items-center justify-center rounded-3xl border border-ivory/10 bg-charcoal p-6 text-center">
         <Film className="mb-3 h-7 w-7 text-bordeaux-soft" />
         <p className="font-serif text-xl text-ivory">{video.title}</p>
         <p className="mt-2 max-w-md text-xs text-ash">
@@ -41,7 +41,7 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
     return (
       <div className="space-y-3">
         <p className="text-xs uppercase tracking-[0.2em] text-ash">{video.title}</p>
-        <div className="relative aspect-video overflow-hidden border border-ivory/10 bg-charcoal">
+        <div className="relative aspect-video overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
           {activated ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
@@ -91,7 +91,7 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
           </a>
         </div>
         {previewUrl && (
-          <div className="aspect-video overflow-hidden border border-ivory/10 bg-charcoal">
+          <div className="aspect-video overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
             <iframe
               src={previewUrl}
               title={video.title}
@@ -114,7 +114,7 @@ export function VideoEmbed({ video }: { video: VideoResource }) {
       className="group flex items-center justify-between border border-ivory/15 bg-charcoal px-6 py-5 transition-colors hover:border-bordeaux"
     >
       <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-bordeaux-soft">TikTok</p>
+        <p className="tag">TikTok</p>
         <p className="mt-1 font-serif text-2xl text-ivory">{video.title}</p>
       </div>
       <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ash transition-colors group-hover:text-ivory">

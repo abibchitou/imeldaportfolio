@@ -34,10 +34,10 @@ export function BornQueensEditorial({ items }: { items: NarrativePhotoItem[] }) 
   return (
     <section className="space-y-16 border-t border-ivory/10 pt-14">
       <div className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.24em] text-bordeaux-soft">
+        <p className="tag">
           Narration visuelle & écriture
         </p>
-        <h2 className="mt-3 font-serif text-3xl text-ivory sm:text-4xl">
+        <h2 className="mt-3 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-4xl">
           L’image et le mot en dialogue
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-ash">
@@ -50,7 +50,7 @@ export function BornQueensEditorial({ items }: { items: NarrativePhotoItem[] }) 
         {visibleItems.map((item, idx) => (
           <article key={item.id} className="grid items-center gap-10 lg:grid-cols-12">
             <div className={idx % 2 === 1 ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
-              <div className="relative aspect-[4/3] overflow-hidden border border-ivory/10 bg-charcoal">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
                 {item.imageUrl ? (
                   <button
                     type="button"
@@ -83,7 +83,7 @@ export function BornQueensEditorial({ items }: { items: NarrativePhotoItem[] }) 
             </div>
 
             <div className={idx % 2 === 1 ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
-              <p className="text-xs uppercase tracking-[0.22em] text-bordeaux-soft">
+              <p className="tag">
                 {item.captionTitle}
               </p>
               {item.textExcerpt ? (

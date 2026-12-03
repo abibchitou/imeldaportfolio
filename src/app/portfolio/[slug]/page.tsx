@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </DevNote>
 
-        <h1 className="mt-4 font-serif text-5xl font-light text-ivory sm:text-7xl">
+        <h1 className="mt-4 font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
           {project.title}
         </h1>
 
@@ -90,7 +90,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </header>
 
       {/* Visuel principal / Affiche */}
-      <div className="mt-12 overflow-hidden border border-ivory/10 bg-charcoal">
+      <div className="mt-12 overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
         <div className="relative aspect-[16/9] w-full">
           {project.coverImage ? (
             <Image
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <section className="mt-14 grid gap-12 lg:grid-cols-12">
           {showSynopsis && (
             <div className={showCredits ? "lg:col-span-7" : "lg:col-span-12"}>
-              <h2 className="text-xs uppercase tracking-[0.22em] text-bordeaux-soft">Synopsis</h2>
+              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">Synopsis</h2>
               {project.synopsis ? (
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/90">
                   {project.synopsis}
@@ -144,7 +144,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           {showCredits && (
             <div className={showSynopsis ? "lg:col-span-5" : "lg:col-span-6"}>
-              <h2 className="text-xs uppercase tracking-[0.22em] text-bordeaux-soft">
+              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
                 Crédits de production
               </h2>
               <dl className="mt-4 divide-y divide-ivory/10 border-y border-ivory/10">
@@ -165,7 +165,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* Vidéos (bandes-annonces, extraits, Drive, TikTok) */}
       {videos.length > 0 && (
         <section className="mt-16 space-y-10 border-t border-ivory/10 pt-12">
-          <h2 className="text-xs uppercase tracking-[0.22em] text-bordeaux-soft">
+          <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
             Médias & extraits
           </h2>
           <div className="grid gap-8 md:grid-cols-2">

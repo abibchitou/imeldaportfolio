@@ -44,10 +44,10 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.26em] text-bordeaux-soft">
+        <p className="tag">
           À propos
         </p>
-        <h1 className="mt-4 max-w-4xl font-serif text-5xl font-light text-ivory sm:text-7xl">
+        <h1 className="mt-4 max-w-4xl font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
           Écrire des récits ancrés dans l’humain
         </h1>
       </Reveal>
@@ -55,7 +55,7 @@ export default function AboutPage() {
       <div className="mt-16 grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <div className="relative aspect-[3/4] overflow-hidden border border-ivory/10 bg-charcoal">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal">
               {siteConfig.media.aboutPortrait ? (
                 <Image
                   src={siteConfig.media.aboutPortrait}
@@ -127,7 +127,7 @@ export default function AboutPage() {
           <div className="pt-4">
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-3 border border-ivory/25 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-bordeaux hover:bg-bordeaux"
+              className="inline-flex items-center gap-3 rounded-full border border-ivory/25 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-bordeaux hover:bg-bordeaux"
             >
               Explorer le portfolio <ArrowRight className="h-4 w-4" />
             </Link>

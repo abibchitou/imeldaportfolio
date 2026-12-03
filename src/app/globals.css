@@ -15,6 +15,8 @@
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
+  /* Titres : police de machine à écrire, clin d'œil au format du scénario */
+  --font-display: var(--font-courier), "Courier New", monospace;
 }
 
 @layer base {
@@ -29,6 +31,13 @@
   ::selection {
     background-color: #762d36;
     color: #f1ede5;
+  }
+
+  body {
+    background-image:
+      radial-gradient(42rem 30rem at 105% -5%, rgba(118, 45, 54, 0.4), transparent 70%),
+      radial-gradient(36rem 28rem at -12% 55%, rgba(118, 45, 54, 0.18), transparent 70%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
@@ -46,4 +55,31 @@
 .editorial-rule {
   height: 1px;
   background: linear-gradient(90deg, rgba(241, 237, 229, 0.18) 0%, rgba(241, 237, 229, 0.04) 100%);
+}
+
+/* Étiquette en pastille (catégories, formats, rubriques) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(118, 45, 54, 0.3);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #f1ede5;
+}
+.tag::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: #cc6c79;
+}
+
+/* Carte sombre avec lueur bordeaux en pied */
+.glow-card {
+  background:
+    radial-gradient(120% 90% at 50% 125%, rgba(118, 45, 54, 0.55) 0%, rgba(118, 45, 54, 0) 60%),
+    #151213;
 }

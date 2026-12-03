@@ -112,7 +112,7 @@ export function LightboxGallery({ items }: { items: LightboxImageItem[] }) {
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Agrandir : ${item.alt}`}
-            className="group relative aspect-[4/5] overflow-hidden border border-ivory/10 bg-charcoal text-left"
+            className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal text-left"
           >
             <Image
               src={item.src}

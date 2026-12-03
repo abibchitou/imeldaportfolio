@@ -8,14 +8,14 @@ export function Footer() {
   const activeSocials = siteConfig.socials.filter((s) => Boolean(s.href));
 
   return (
-    <footer className="border-t border-ivory/10 bg-obsidian">
+    <footer className="mt-8 border-t border-ivory/10 bg-obsidian">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-2xl tracking-[0.14em] text-ivory">
+            <p className="font-display text-2xl font-bold uppercase tracking-tight text-ivory">
               {siteConfig.name}
             </p>
-            <p className="mt-2 text-xs uppercase tracking-[0.24em] text-bordeaux-soft">
+            <p className="mt-3 tag">
               {siteConfig.role}
             </p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ash">

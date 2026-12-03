@@ -20,8 +20,8 @@ export default function CreativeUniversePage() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-28 pt-36 lg:px-12">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.26em] text-bordeaux-soft">Univers créatif</p>
-        <h1 className="mt-4 max-w-3xl font-serif text-5xl font-light text-ivory sm:text-7xl">
+        <p className="tag">Univers créatif</p>
+        <h1 className="mt-4 max-w-3xl font-display font-bold uppercase tracking-tight text-3xl text-ivory sm:text-5xl">
           Coulisses, images & écriture
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-ash">
@@ -42,7 +42,7 @@ export default function CreativeUniversePage() {
         <div className="mt-16 grid gap-8 md:grid-cols-2">
           {entries.map((entry, idx) => (
             <Reveal key={entry.id} delay={0.07 * idx}>
-              <article className="flex h-full flex-col border border-ivory/10 bg-charcoal">
+              <article className="flex h-full flex-col rounded-3xl border border-ivory/10 bg-charcoal">
                 {entry.imageUrl && (
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -55,10 +55,10 @@ export default function CreativeUniversePage() {
                   </div>
                 )}
                 <div className="p-8">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-bordeaux-soft">
+                  <p className="tag">
                     {entry.label}
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl text-ivory">{entry.title}</h2>
+                  <h2 className="mt-3 font-display font-bold uppercase tracking-tight text-3xl text-ivory">{entry.title}</h2>
                   {entry.content ? (
                     <p className="mt-4 text-sm leading-relaxed text-ivory/85">{entry.content}</p>
                   ) : (
