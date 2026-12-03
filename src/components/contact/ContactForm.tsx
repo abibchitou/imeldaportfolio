@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 
 interface FormState {
   name: string;
@@ -69,7 +69,7 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div role="status" className="border border-bordeaux/50 bg-charcoal p-8">
-        <CheckCircle2 className="h-7 w-7 text-bordeaux-soft" aria-hidden="true" />
+        <CircleCheck className="h-7 w-7 text-bordeaux-soft" aria-hidden="true" />
         <h3 className="mt-4 font-serif text-3xl text-ivory">Message envoyé</h3>
         <p className="mt-3 text-sm leading-relaxed text-ash">
           Merci {form.name}. Votre message « {form.subject} » a bien été transmis à Imelda

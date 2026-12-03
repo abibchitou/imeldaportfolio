@@ -3,10 +3,26 @@ export interface SocialLink {
   href: string | null; // null = à renseigner avant mise en ligne
 }
 
+/**
+ * Adresse publique du site, trouvée automatiquement :
+ * 1. NEXT_PUBLIC_SITE_URL si elle est renseignée (nom de domaine définitif)
+ * 2. l'adresse fournie par Netlify (variable URL) ou par Vercel
+ * 3. localhost en développement
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  if (process.env.URL) return process.env.URL.replace(/\/$/, "");
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   name: "IMELDA BATAMOUSSI",
   role: "SCÉNARISTE · AUTRICE",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://imelda-batamoussi.vercel.app",
+  siteUrl: resolveSiteUrl(),
   tagline: "Des histoires qui interrogent le réel et révèlent l'humain.",
   shortBio:
     "Je suis Imelda BATAMOUSSI, scénariste béninoise. J'explore les histoires, les imaginaires et les expériences humaines à travers différents formats narratifs.",
